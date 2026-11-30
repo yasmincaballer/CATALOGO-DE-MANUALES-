@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Gestión de Manuales de Práctica - ITP</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            400: '#60a5fa',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="min-h-screen text-slate-100 antialiased flex flex-col bg-slate-950 relative">
+
+    <!-- ========================================================================= -->
+    <!-- FONDO PRINCIPAL CON LA FACHADA DEL INSTITUTO TECNOLÓGICO DE PACHUCA (ITP) -->
+    <!-- ========================================================================= -->
+    <div class="fixed inset-0 z-0 overflow-hidden pointer-events-none">
+        <img src="Tec.jpg" 
+             id="bg-itp-img"
+             alt="Fachada Instituto Tecnológico de Pachuca" 
+             class="w-full h-full object-cover object-center opacity-75">
+        <div class="absolute inset-0 bg-gradient-to-b from-slate-950/50 via-slate-950/35 to-slate-950/80"></div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- 1. BARRA SUPERIOR INSTITUCIONAL (ITP)      -->
+    <!-- ========================================== -->
+    <header class="bg-slate-950/80 backdrop-blur-md border-b border-slate-800/80 sticky top-0 z-30 shadow-2xl">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <div class="flex items-center space-x-4">
+                <div class="p-2.5 bg-brand-600/20 border border-brand-500/30 rounded-xl text-brand-400">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5z"/>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0112 20.055a11.952 11.952 0 01-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/>
+                    </svg>
+                </div>
+                <div>
+                    <span class="font-bold text-lg text-white block leading-tight">Instituto Tecnológico de Pachuca</span>
+                    <span class="text-xs text-brand-400 font-semibold uppercase tracking-wider">Departamento de Ingeniería Industrial</span>
+                </div>
+            </div>
+
+            <div id="user-nav" class="hidden items-center space-x-4">
+                <div class="flex items-center space-x-2 bg-slate-900/90 border border-slate-700/80 px-3 py-1.5 rounded-full backdrop-blur-sm">
+                    <div class="w-7 h-7 rounded-full bg-brand-600 flex items-center justify-center text-xs font-bold text-white uppercase" id="user-avatar">
+                        U
+                    </div>
+                    <span class="text-xs text-slate-200 font-medium" id="user-display">Usuario</span>
+                </div>
+
+                <button id="logout-btn" class="p-2 text-slate-300 hover:text-red-400 hover:bg-slate-900/80 rounded-lg transition" title="Cerrar sesión">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ========================================== -->
+    <!-- 2. MÓDULO DE AUTENTICACIÓN Y REGISTRO     -->
+    <!-- ========================================== -->
+    <div id="auth-screen" class="fixed inset-0 z-40 flex items-center justify-center p-4 bg-slate-950/20">
+        <div class="w-full max-w-md bg-slate-900/80 rounded-2xl border border-slate-700/70 p-8 shadow-2xl relative backdrop-blur-md">
+            
+            <div id="auth-alert" class="hidden mb-4 p-3 rounded-xl text-xs text-center border"></div>
+
+            <!-- VISTA 1: INICIO DE SESIÓN -->
+            <div id="view-login">
+                <div class="text-center mb-6">
+                    <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-brand-600/20 border border-brand-500/30 text-brand-400 mb-3">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0112 20.055a11.952 11.952 0 01-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/>
+                        </svg>
+                    </div>
+                    <h2 class="text-2xl font-bold text-white">Portal Estudiantil - ITP</h2>
+                    <p class="text-slate-200 text-sm mt-1">Acceso al Sistema de Gestión Documental</p>
+                </div>
+
+                <form id="login-form" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-medium text-slate-200 uppercase mb-2">Correo Institucional</label>
+                        <input type="email" id="login-email" required class="w-full px-4 py-2.5 bg-slate-950/75 border border-slate-700/80 rounded-xl focus:ring-2 focus:ring-brand-500 text-sm text-slate-100 outline-none">
+                    </div>
+
+                    <div>
+                        <div class="flex justify-between items-center mb-2">
+                            <label class="block text-xs font-medium text-slate-200 uppercase">Contraseña</label>
+                            <button type="button" id="btn-goto-forgot" class="text-xs text-brand-400 hover:text-brand-300 transition">¿Olvidaste tu contraseña?</button>
+                        </div>
+                        <input type="password" id="login-pass" required class="w-full px-4 py-2.5 bg-slate-950/75 border border-slate-700/80 rounded-xl focus:ring-2 focus:ring-brand-500 text-sm text-slate-100 outline-none">
+                    </div>
+
+                    <button type="submit" class="w-full py-3 bg-brand-600 hover:bg-brand-700 text-white font-medium rounded-xl text-sm transition shadow-lg shadow-brand-600/30">
+                        Iniciar Sesión
+                    </button>
+                </form>
+
+                <div class="mt-6 text-center text-xs text-slate-200">
+                    ¿No tienes una cuenta? 
+                    <button id="btn-goto-register" class="text-brand-400 font-semibold hover:underline">Regístrate aquí</button>
+                </div>
+            </div>
+
+            <!-- VISTA 2: REGISTRO -->
+            <div id="view-register" class="hidden">
+                <div class="text-center mb-6">
+                    <h2 class="text-2xl font-bold text-white">Registro de Estudiante / Docente</h2>
+                    <p class="text-slate-200 text-sm mt-1">Crea una cuenta para consultar tus manuales</p>
+                </div>
+
+                <form id="register-form" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-medium text-slate-200 uppercase mb-2">Nombre</label>
+                        <input type="text" id="reg-user" required class="w-full px-4 py-2.5 bg-slate-950/75 border border-slate-700/80 rounded-xl focus:ring-2 focus:ring-brand-500 text-sm text-slate-100 outline-none">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-medium text-slate-200 uppercase mb-2">Correo Institucional</label>
+                        <input type="email" id="reg-email" required class="w-full px-4 py-2.5 bg-slate-950/75 border border-slate-700/80 rounded-xl focus:ring-2 focus:ring-brand-500 text-sm text-slate-100 outline-none">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-medium text-slate-200 uppercase mb-2">Contraseña</label>
+                        <input type="password" id="reg-pass" required class="w-full px-4 py-2.5 bg-slate-950/75 border border-slate-700/80 rounded-xl focus:ring-2 focus:ring-brand-500 text-sm text-slate-100 outline-none">
+                    </div>
+
+                    <button type="submit" class="w-full py-3 bg-emerald-600 hover:bg-emerald-500 text-white font-medium rounded-xl text-sm transition shadow-lg shadow-emerald-600/30">
+                        Crear Cuenta e Ingresar
+                    </button>
+                </form>
+
+                <div class="mt-6 text-center text-xs text-slate-200">
+                    ¿Ya tienes cuenta? 
+                    <button id="btn-goto-login-1" class="text-brand-400 font-semibold hover:underline">Inicia Sesión</button>
+                </div>
+            </div>
+
+            <!-- VISTA 3: RECUPERAR CONTRASEÑA -->
+            <div id="view-forgot" class="hidden">
+                <div class="text-center mb-6">
+                    <h2 class="text-2xl font-bold text-white">Recuperar Contraseña</h2>
+                    <p class="text-slate-200 text-sm mt-1">Ingresa tu correo institucional registrado</p>
+                </div>
+
+                <form id="forgot-form" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-medium text-slate-200 uppercase mb-2">Correo Institucional</label>
+                        <input type="email" id="forgot-input" required class="w-full px-4 py-2.5 bg-slate-950/75 border border-slate-700/80 rounded-xl focus:ring-2 focus:ring-brand-500 text-sm text-slate-100 outline-none">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-medium text-slate-200 uppercase mb-2">Nueva Contraseña</label>
+                        <input type="password" id="forgot-newpass" required class="w-full px-4 py-2.5 bg-slate-950/75 border border-slate-700/80 rounded-xl focus:ring-2 focus:ring-brand-500 text-sm text-slate-100 outline-none">
+                    </div>
+
+                    <button type="submit" class="w-full py-3 bg-brand-600 hover:bg-brand-700 text-white font-medium rounded-xl text-sm transition shadow-lg shadow-brand-600/30">
+                        Actualizar Contraseña
+                    </button>
+                </form>
+
+                <div class="mt-6 text-center text-xs text-slate-200">
+                    <button id="btn-goto-login-2" class="text-brand-400 font-semibold hover:underline">← Volver al Inicio de Sesión</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- 3. CATÁLOGO PRINCIPAL DE PRÁCTICAS         -->
+    <!-- ========================================== -->
+    <div id="main-app" class="hidden flex-col min-h-screen relative z-10">
+        <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            
+            <div class="bg-slate-950/80 backdrop-blur-xl p-6 rounded-2xl border border-slate-800/80 shadow-2xl mb-8">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+                    <div>
+                        <h1 class="text-2xl font-bold text-white">Catálogo de Manuales de Práctica</h1>
+                        <p class="text-slate-300 text-sm">Control documental y consulta para laboratorios de Ingeniería Industrial.</p>
+                    </div>
+                    <div class="text-xs text-slate-300 bg-slate-900/90 border border-slate-700/80 px-3 py-2 rounded-xl w-max">
+                        Manuales registrados: <span id="total-count" class="font-bold text-brand-400">1</span>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">Asignatura</label>
+                        <select id="filter-asignatura" class="w-full bg-slate-900/90 border border-slate-700/80 rounded-xl px-4 py-2.5 text-sm text-slate-100 outline-none focus:border-brand-500 transition">
+                            <option value="todas">Todas las asignaturas</option>
+                            <option value="Ergonomía">Ergonomía</option>
+                            <option value="Estudio del Trabajo I">Estudio del Trabajo I</option>
+                            <option value="Estudio del Trabajo II">Estudio del Trabajo II</option>
+                            <option value="Control Estadístico de la Calidad">Control Estadístico de la Calidad</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">Laboratorio</label>
+                        <select id="filter-laboratorio" class="w-full bg-slate-900/90 border border-slate-700/80 rounded-xl px-4 py-2.5 text-sm text-slate-100 outline-none focus:border-brand-500 transition">
+                            <option value="todos">Todos los laboratorios</option>
+                            <option value="Laboratorio de Métodos">Laboratorio de Métodos</option>
+                            <option value="Taller de manufactura CNC'S">Taller de manufactura CNC'S</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">Buscar Práctica / Clave</label>
+                        <input type="text" id="filter-search" class="w-full bg-slate-900/90 border border-slate-700/80 rounded-xl px-4 py-2.5 text-sm text-slate-100 outline-none focus:border-brand-500 transition">
+                    </div>
+                </div>
+            </div>
+
+            <div id="cards-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+
+            <div id="no-results" class="hidden text-center py-16 bg-slate-950/85 backdrop-blur-md rounded-2xl border border-slate-800 text-slate-300">
+                No se encontraron manuales que coincidan con los criterios de búsqueda seleccionados.
+            </div>
+        </main>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- 4. MODAL LIMPIO CON DATOS Y VISOR DE PDF   -->
+    <!-- ========================================== -->
+    <div id="modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md">
+        <div class="bg-slate-900/95 border border-slate-700/80 w-full max-w-4xl rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[92vh]">
+            
+            <!-- Encabezado -->
+            <div class="p-5 border-b border-slate-800 bg-slate-950 flex items-start justify-between">
+                <div>
+                    <div class="flex items-center space-x-2 mb-2">
+                        <span id="modal-clave" class="text-xs px-2.5 py-1 rounded bg-brand-600/20 text-brand-400 font-mono font-bold border border-brand-500/30">ITP-IND-ERG-02</span>
+                        <span id="modal-revision" class="text-xs px-2.5 py-1 rounded bg-emerald-500/20 text-emerald-400 font-semibold border border-emerald-500/30">Revisión 2</span>
+                        <span class="text-xs px-2.5 py-1 rounded bg-slate-800 text-slate-300 font-medium">Manual CACEI 3.3</span>
+                    </div>
+                    <h3 id="modal-title" class="font-bold text-slate-100 text-xl">Práctica No. 2: Medidas Antropométricas</h3>
+                </div>
+                <button id="close-modal-btn" class="text-slate-400 hover:text-white p-2 rounded-lg bg-slate-900 border border-slate-800 transition">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Cuerpo del Manual -->
+            <div class="p-6 overflow-y-auto space-y-5 text-slate-300 text-sm">
+                
+                <!-- Datos Institucionales -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 p-4 bg-slate-950/90 rounded-xl border border-slate-800 text-xs">
+                    <div>
+                        <span class="text-slate-400 block font-semibold uppercase">Asignatura / Tema:</span>
+                        <span id="modal-asignatura" class="text-slate-100 font-medium">Ergonomía - Tema III: Antropometría (Subtemas 3.1 y 3.2)</span>
+                    </div>
+                    <div>
+                        <span class="text-slate-400 block font-semibold uppercase">Laboratorio / Tiempo:</span>
+                        <span id="modal-laboratorio" class="text-slate-100 font-medium">Laboratorio de Métodos (4 horas)</span>
+                    </div>
+                    <div>
+                        <span class="text-slate-400 block font-semibold uppercase">Elaboró y Revisó:</span>
+                        <span id="modal-docente" class="text-slate-100 font-medium">Ing. Uriel Noe Marrón Hernández</span>
+                    </div>
+                    <div>
+                        <span class="text-slate-400 block font-semibold uppercase">Fecha de Emisión:</span>
+                        <span id="modal-fecha" class="text-slate-100 font-medium">Pachuca de Soto, Hgo., 24 abril, 2023</span>
+                    </div>
+                </div>
+
+                <!-- Visor del Archivo PDF Original -->
+                <div>
+                    <div class="flex items-center justify-between mb-2">
+                        <div class="flex items-center space-x-2">
+                            <h4 class="text-xs uppercase text-slate-300 font-bold">Documento Oficial (PDF)</h4>
+                            <span id="pdf-saved-badge" class="hidden text-[11px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 font-medium">✓ Guardado en plataforma</span>
+                        </div>
+                        <label for="upload-pdf-input" class="cursor-pointer text-xs text-brand-400 hover:underline flex items-center space-x-1">
+                            <span>📎 Vincular / Cambiar PDF</span>
+                        </label>
+                        <input type="file" id="upload-pdf-input" accept="application/pdf" class="hidden">
+                    </div>
+                    <div class="w-full h-96 bg-slate-950 rounded-xl border border-slate-800 overflow-hidden">
+                        <iframe id="modal-pdf-viewer" class="w-full h-full" src=""></iframe>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pie del Modal -->
+            <div class="p-4 border-t border-slate-800 bg-slate-950 flex items-center justify-between">
+                <span class="text-[11px] text-slate-500">La impresión de este documento es una copia no controlada</span>
+                <a id="modal-download-link" href="" download="Manual_Practica_2_Ergonomia_ITP.pdf" class="px-5 py-2.5 bg-brand-600 hover:bg-brand-700 text-white rounded-xl text-sm font-medium flex items-center space-x-2 transition shadow-lg shadow-brand-600/20">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+                    </svg>
+                    <span>Descargar PDF Oficial</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- 5. LÓGICA JAVASCRIPT CON INDEXEDDB         -->
+    <!-- ========================================== -->
+    <script>
+        // --- CARGA AUTOMÁTICA DE TU FOTO DE FONDO GUARDADA ---
+        const bgImg = document.getElementById('bg-itp-img');
+        const savedBg = localStorage.getItem('itp_custom_bg');
+        if (savedBg) {
+            bgImg.src = savedBg;
+        }
+
+        // --- BASE DE DATOS PERMANENTE PARA PDFs (INDEXEDDB) ---
+        const DB_NAME = 'ITP_Manuales_Files_DB';
+        const STORE_NAME = 'pdfs';
+
+        function openPdfDatabase() {
+            return new Promise((resolve, reject) => {
+                const request = indexedDB.open(DB_NAME, 1);
+                request.onupgradeneeded = (e) => {
+                    const db = e.target.result;
+                    if (!db.objectStoreNames.contains(STORE_NAME)) {
+                        db.createObjectStore(STORE_NAME);
+                    }
+                };
+                request.onsuccess = (e) => resolve(e.target.result);
+                request.onerror = (e) => reject(e.target.error);
+            });
+        }
+
+        async function savePdfPermanent(manualId, fileBlob, fileName) {
+            const db = await openPdfDatabase();
+            return new Promise((resolve, reject) => {
+                const tx = db.transaction(STORE_NAME, 'readwrite');
+                const store = tx.objectStore(STORE_NAME);
+                store.put({ blob: fileBlob, name: fileName }, manualId);
+                tx.oncomplete = () => resolve();
+                tx.onerror = (e) => reject(e.target.error);
+            });
+        }
+
+        async function getSavedPdf(manualId) {
+            const db = await openPdfDatabase();
+            return new Promise((resolve, reject) => {
+                const tx = db.transaction(STORE_NAME, 'readonly');
+                const store = tx.objectStore(STORE_NAME);
+                const req = store.get(manualId);
+                req.onsuccess = () => resolve(req.result || null);
+                req.onerror = (e) => reject(e.target.error);
+            });
+        }
+
+        // --- BASE DE DATOS LOCAL DE USUARIOS ---
+        function getUsersDB() {
+            const saved = localStorage.getItem('itp_users_db');
+            if (!saved) {
+                const initial = [];
+                localStorage.setItem('itp_users_db', JSON.stringify(initial));
+                return initial;
+            }
+            return JSON.parse(saved);
+        }
+
+        function saveUsersDB(usersList) {
+            localStorage.setItem('itp_users_db', JSON.stringify(usersList));
+        }
+
+        // --- MANUAL OFICIAL DEL ITP (ERGONOMÍA - PRÁCTICA 2) ---
+        const manualesITP = [
+            {
+                id: 1,
+                clave: 'ITP-IND-ERG-02',
+                revision: 'Revisión 2',
+                asignatura: 'Ergonomía',
+                laboratorio: 'Laboratorio de Métodos',
+                titulo: 'Práctica No. 2: Medidas Antropométricas',
+                docenteElaboro: 'Ing. Uriel Noe Marrón Hernández',
+                docenteReviso: 'Ing. Uriel Noe Marrón Hernández',
+                fechaActualizacion: '24 Abril, 2023',
+                imagen: 'https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=600&q=80',
+                archivoPDF: 'Propuesta de formato de manual de práctica (1).pdf',
+                descripcion: 'Tema III: Antropometría (Subtemas 3.1 y 3.2). Diseña cartas antropométricas para establecer áreas de trabajo de acuerdo con la población existente en las industrias.'
+            }
+        ];
+
+        // Mapa en memoria de URLs cargadas desde IndexedDB
+        const savedPdfUrls = {};
+        let selectedManual = null;
+
+        // Cargar PDFs previamente guardados al abrir la página
+        async function preloadSavedPdfs() {
+            for (const manual of manualesITP) {
+                try {
+                    const record = await getSavedPdf(manual.id);
+                    if (record && record.blob) {
+                        savedPdfUrls[manual.id] = {
+                            url: URL.createObjectURL(record.blob),
+                            name: record.name
+                        };
+                    }
+                } catch (err) {
+                    console.error('Error cargando PDF guardado:', err);
+                }
+            }
+        }
+        preloadSavedPdfs();
+
+        const authScreen = document.getElementById('auth-screen');
+        const viewLogin = document.getElementById('view-login');
+        const viewRegister = document.getElementById('view-register');
+        const viewForgot = document.getElementById('view-forgot');
+        const authAlert = document.getElementById('auth-alert');
+
+        const mainApp = document.getElementById('main-app');
+        const userNav = document.getElementById('user-nav');
+        const userDisplay = document.getElementById('user-display');
+        const logoutBtn = document.getElementById('logout-btn');
+
+        const filterAsignatura = document.getElementById('filter-asignatura');
+        const filterLaboratorio = document.getElementById('filter-laboratorio');
+        const filterSearch = document.getElementById('filter-search');
+        const cardsContainer = document.getElementById('cards-container');
+        const noResults = document.getElementById('no-results');
+        const totalCount = document.getElementById('total-count');
+
+        const modal = document.getElementById('modal');
+        const closeModalBtn = document.getElementById('close-modal-btn');
+        const modalPdfViewer = document.getElementById('modal-pdf-viewer');
+        const modalDownloadLink = document.getElementById('modal-download-link');
+        const uploadPdfInput = document.getElementById('upload-pdf-input');
+        const pdfSavedBadge = document.getElementById('pdf-saved-badge');
+
+        // Guardar PDF permanentemente cuando el usuario lo sube
+        uploadPdfInput.addEventListener('change', async (e) => {
+            const file = e.target.files[0];
+            if (!file || !selectedManual) return;
+
+            await savePdfPermanent(selectedManual.id, file, file.name);
+            const objectUrl = URL.createObjectURL(file);
+            savedPdfUrls[selectedManual.id] = { url: objectUrl, name: file.name };
+
+            modalPdfViewer.src = objectUrl;
+            modalDownloadLink.href = objectUrl;
+            modalDownloadLink.download = file.name;
+            pdfSavedBadge.classList.remove('hidden');
+            renderCards();
+        });
+
+        function showAuthView(viewName) {
+            authAlert.classList.add('hidden');
+            viewLogin.classList.add('hidden');
+            viewRegister.classList.add('hidden');
+            viewForgot.classList.add('hidden');
+
+            if (viewName === 'login') viewLogin.classList.remove('hidden');
+            if (viewName === 'register') viewRegister.classList.remove('hidden');
+            if (viewName === 'forgot') viewForgot.classList.remove('hidden');
+        }
+
+        document.getElementById('btn-goto-register').addEventListener('click', () => showAuthView('register'));
+        document.getElementById('btn-goto-forgot').addEventListener('click', () => showAuthView('forgot'));
+        document.getElementById('btn-goto-login-1').addEventListener('click', () => showAuthView('login'));
+        document.getElementById('btn-goto-login-2').addEventListener('click', () => showAuthView('login'));
+
+        function showAuthAlert(msg, type) {
+            authAlert.textContent = msg;
+            authAlert.className = `mb-4 p-3 rounded-xl text-xs text-center border ${
+                type === 'error' 
+                ? 'bg-red-500/20 border-red-500/40 text-red-300' 
+                : 'bg-emerald-500/20 border-emerald-500/40 text-emerald-300'
+            }`;
+            authAlert.classList.remove('hidden');
+        }
+
+        document.getElementById('register-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const user = document.getElementById('reg-user').value.trim();
+            const email = document.getElementById('reg-email').value.trim();
+            const pass = document.getElementById('reg-pass').value.trim();
+
+            let db = getUsersDB();
+            if (db.some(u => u.email === email)) {
+                showAuthAlert('Este correo institucional ya está registrado.', 'error');
+                return;
+            }
+
+            db.push({ user, email, pass });
+            saveUsersDB(db);
+
+            showAuthAlert('¡Cuenta guardada con éxito! Iniciando sesión...', 'success');
+            setTimeout(() => iniciarSesionExitosa(user), 1200);
+        });
+
+        document.getElementById('login-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const inputEmail = document.getElementById('login-email').value.trim();
+            const inputPass = document.getElementById('login-pass').value.trim();
+
+            const db = getUsersDB();
+            const found = db.find(u => u.email === inputEmail && u.pass === inputPass);
+
+            if (found) {
+                iniciarSesionExitosa(found.user);
+            } else {
+                showAuthAlert('Correo institucional o contraseña incorrectos.', 'error');
+            }
+        });
+
+        document.getElementById('forgot-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const target = document.getElementById('forgot-input').value.trim();
+            const newPass = document.getElementById('forgot-newpass').value.trim();
+
+            let db = getUsersDB();
+            const index = db.findIndex(u => u.email === target);
+
+            if (index !== -1) {
+                db[index].pass = newPass;
+                saveUsersDB(db);
+                showAuthAlert('Contraseña actualizada correctamente.', 'success');
+                setTimeout(() => showAuthView('login'), 1500);
+            } else {
+                showAuthAlert('No se encontró el correo institucional.', 'error');
+            }
+        });
+
+        async function iniciarSesionExitosa(username) {
+            await preloadSavedPdfs();
+            userDisplay.textContent = username;
+            document.getElementById('user-avatar').textContent = username.charAt(0).toUpperCase();
+            authScreen.classList.add('hidden');
+            mainApp.classList.remove('hidden');
+            mainApp.classList.add('flex');
+            userNav.classList.remove('hidden');
+            userNav.classList.add('flex');
+            renderCards();
+        }
+
+        logoutBtn.addEventListener('click', () => {
+            mainApp.classList.add('hidden');
+            mainApp.classList.remove('flex');
+            userNav.classList.add('hidden');
+            authScreen.classList.remove('hidden');
+            showAuthView('login');
+        });
+
+        function renderCards() {
+            const asigVal = filterAsignatura.value;
+            const labVal = filterLaboratorio.value;
+            const searchVal = filterSearch.value.toLowerCase().trim();
+
+            const filtrados = manualesITP.filter(item => {
+                const matchAsig = asigVal === 'todas' || item.asignatura === asigVal;
+                const matchLab = labVal === 'todos' || item.laboratorio === labVal;
+                const matchSearch = item.titulo.toLowerCase().includes(searchVal) || 
+                                    item.clave.toLowerCase().includes(searchVal) ||
+                                    item.descripcion.toLowerCase().includes(searchVal);
+                return matchAsig && matchLab && matchSearch;
+            });
+
+            cardsContainer.innerHTML = '';
+            totalCount.textContent = filtrados.length;
+
+            if (filtrados.length === 0) {
+                noResults.classList.remove('hidden');
+            } else {
+                noResults.classList.add('hidden');
+                filtrados.forEach(item => {
+                    const card = document.createElement('div');
+                    card.className = 'bg-slate-950/85 border border-slate-800/90 rounded-2xl overflow-hidden hover:border-brand-500/50 transition duration-200 flex flex-col justify-between shadow-2xl backdrop-blur-md';
+                    
+                    const savedData = savedPdfUrls[item.id];
+                    const pdfSrc = savedData ? savedData.url : item.archivoPDF;
+                    const pdfName = savedData ? savedData.name : 'Manual_Practica_2_Ergonomia_ITP.pdf';
+
+                    card.innerHTML = `
+                        <div>
+                            <div class="h-44 w-full overflow-hidden relative bg-slate-900">
+                                <img src="${item.imagen}" alt="${item.titulo}" class="w-full h-full object-cover hover:scale-105 transition duration-300">
+                                <div class="absolute top-3 left-3">
+                                    <span class="text-xs px-2.5 py-1 rounded bg-slate-950/85 backdrop-blur-md text-brand-400 font-mono font-bold border border-brand-500/30">${item.clave}</span>
+                                </div>
+                                <div class="absolute top-3 right-3">
+                                    <span class="text-xs px-2 py-1 rounded bg-slate-950/85 backdrop-blur-md text-emerald-400 font-semibold border border-emerald-500/30">${item.revision}</span>
+                                </div>
+                            </div>
+
+                            <div class="p-5">
+                                <span class="text-[11px] font-semibold uppercase tracking-wider text-brand-400 block mb-1">${item.asignatura}</span>
+                                <h3 class="font-bold text-slate-100 text-base mb-2 hover:text-brand-400 transition">${item.titulo}</h3>
+                                <p class="text-xs text-slate-300 mb-4 leading-relaxed">${item.descripcion}</p>
+                            </div>
+                        </div>
+
+                        <div class="px-5 pb-5 pt-0 mt-auto">
+                            <div class="pt-3 border-t border-slate-800/80 text-[11px] text-slate-400 space-y-1 mb-4">
+                                <p><strong class="text-slate-200">Laboratorio:</strong> ${item.laboratorio}</p>
+                                <p><strong class="text-slate-200">Elaboró:</strong> ${item.docenteElaboro}</p>
+                                <p><strong class="text-slate-200">Fecha:</strong> ${item.fechaActualizacion}</p>
+                            </div>
+
+                            <div class="flex items-center space-x-2">
+                                <button onclick="verManual(${item.id})" class="flex-1 py-2.5 bg-slate-900 hover:bg-slate-800 text-slate-100 rounded-xl text-xs font-medium border border-slate-700/80 transition flex items-center justify-center space-x-1.5">
+                                    <svg class="w-4 h-4 text-brand-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                                    </svg>
+                                    <span>Abrir Manual</span>
+                                </button>
+                                <a href="${pdfSrc}" download="${pdfName}" class="px-3.5 py-2.5 bg-brand-600 hover:bg-brand-700 text-white rounded-xl text-xs font-medium transition flex items-center space-x-1 shadow-md shadow-brand-600/20">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+                                    </svg>
+                                    <span>PDF</span>
+                                </a>
+                            </div>
+                        </div>
+                    `;
+                    cardsContainer.appendChild(card);
+                });
+            }
+        }
+
+        filterAsignatura.addEventListener('change', renderCards);
+        filterLaboratorio.addEventListener('change', renderCards);
+        filterSearch.addEventListener('input', renderCards);
+
+        async function verManual(id) {
+            selectedManual = manualesITP.find(m => m.id === id);
+            if (!selectedManual) return;
+
+            let savedData = savedPdfUrls[id];
+            if (!savedData) {
+                const record = await getSavedPdf(id);
+                if (record && record.blob) {
+                    savedData = { url: URL.createObjectURL(record.blob), name: record.name };
+                    savedPdfUrls[id] = savedData;
+                }
+            }
+
+            if (savedData) {
+                modalPdfViewer.src = savedData.url;
+                modalDownloadLink.href = savedData.url;
+                modalDownloadLink.download = savedData.name;
+                pdfSavedBadge.classList.remove('hidden');
+            } else {
+                modalPdfViewer.src = selectedManual.archivoPDF;
+                modalDownloadLink.href = selectedManual.archivoPDF;
+                modalDownloadLink.download = 'Manual_Practica_2_Ergonomia_ITP.pdf';
+                pdfSavedBadge.classList.add('hidden');
+            }
+
+            modal.classList.remove('hidden');
+        }
+
+        closeModalBtn.addEventListener('click', () => {
+            modal.classList.add('hidden');
+            modalPdfViewer.src = '';
+        });
+
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                modal.classList.add('hidden');
+                modalPdfViewer.src = '';
+            }
+        });
+    </script>
+</body>
+</html>
